@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#667eea" />
+    <title>Photo Sharing - Sender</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="container sender-container">
+      <header class="app-header">
+        <div>
+          <h1>📤 Photo Sender</h1>
+          <p class="subtitle">Upload images to share on the receiver screen</p>
+        </div>
+        <nav class="header-actions" aria-label="Primary">
+          <a class="button-link secondary" href="settings">Settings</a>
+          <a class="button-link secondary" href="receiver">Receiver</a>
+        </nav>
+      </header>
+
+      <div class="connection-status sender-status" id="connectionStatus">
+        <span class="status-indicator" id="statusIndicator"></span>
+        <span id="statusText">Checking receiver status...</span>
+      </div>
+
+      <div class="upload-section">
+        <div class="upload-area" id="uploadArea">
+          <div class="upload-content">
+            <svg
+              class="upload-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="17 8 12 3 7 8"></polyline>
+              <line x1="12" y1="3" x2="12" y2="15"></line>
+            </svg>
+            <p class="upload-text">Drag & drop an image here</p>
+            <p class="upload-text-secondary">or click to select</p>
+            <input type="file" id="fileInput" accept="image/*" hidden />
+          </div>
+        </div>
+
+        <div class="upload-status" id="uploadStatus" style="display: none">
+          <div class="status-message" id="statusMessage"></div>
+          <div class="progress-bar" id="progressBar" style="display: none">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+        </div>
+
+        <div class="preview-section" id="previewSection" style="display: none">
+          <h3>Preview</h3>
+          <img id="previewImage" alt="Preview" />
+        </div>
+      </div>
+
+      <div class="gallery-section">
+        <div class="gallery-header">
+          <h2>Upload History</h2>
+          <button
+            class="button-link secondary danger"
+            id="clearSharedButton"
+            type="button"
+            disabled
+          >
+            Clear shared image
+          </button>
+        </div>
+        <div class="gallery-grid" id="galleryGrid">
+          <p class="empty-state">No images uploaded yet</p>
+        </div>
+      </div>
+    </div>
+
+    <script src="app-config.js"></script>
+    <script src="sender.js"></script>
+    <script src="pwa.js"></script>
+  </body>
+</html>

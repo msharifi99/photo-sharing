@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#667eea" />
+    <title>Share Photo</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="share-target-body">
+    <main class="share-target-shell">
+      <div class="share-target-card" id="shareTargetCard">
+        <div class="share-target-spinner" id="shareSpinner"></div>
+        <h1 id="shareTitle">Sending...</h1>
+        <p id="shareMessage">Uploading shared photo.</p>
+        <div class="share-target-actions" id="shareActions" hidden>
+          <button class="button-link" id="retryButton" type="button">Try again</button>
+          <a class="button-link secondary" href="settings">Configure server</a>
+        </div>
+      </div>
+    </main>
+
+    <script src="app-config.js"></script>
+    <script src="share-target.js"></script>
+    <script src="pwa.js"></script>
+  </body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#667eea" />
+    <title>Share Photo - Settings</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="container sender-container settings-container">
+      <header class="app-header">
+        <div>
+          <h1>Settings</h1>
+          <p class="subtitle">Configure which server sends and receives photos.</p>
+        </div>
+        <nav class="header-actions" aria-label="Primary">
+          <a class="button-link secondary" href="sender">Sender</a>
+          <a class="button-link secondary" href="receiver">Receiver</a>
+        </nav>
+      </header>
+
+      <main class="settings-panel">
+        <label class="field-label" for="serverUrl">Photo server URL</label>
+        <input
+          class="text-input"
+          id="serverUrl"
+          type="url"
+          placeholder="https://your-tunnel.example.com"
+          autocomplete="url"
+        />
+        <p class="field-help" id="defaultUrl"></p>
+
+        <div class="settings-actions">
+          <button class="button-link" id="saveButton" type="button">Save</button>
+          <button class="button-link secondary" id="resetButton" type="button">
+            Use installed origin
+          </button>
+        </div>
+
+        <div class="settings-status" id="settingsStatus" role="status"></div>
+      </main>
+    </div>
+
+    <script src="app-config.js"></script>
+    <script src="settings.js"></script>
+    <script src="pwa.js"></script>
+  </body>
+</html>
